@@ -9,6 +9,7 @@ diagnose_pkgs.py (or the shell script diagnose-pkgs).
 
 """
 
+import argparse
 import os
 import sys
 import subprocess
@@ -730,9 +731,20 @@ def get_pyenv_virtualenv_path(virtual_environment_name):
 import yp
 
 
-def main():
-    import argparse
+def _bool_arg(string: str) -> bool:
+    """Parse the value of a true/false option (``bool("False")`` is True).
 
+    >>> _bool_arg("False"), _bool_arg("true")
+    (False, True)
+    """
+    values = {"true": True, "yes": True, "1": True, "false": False, "no": False, "0": False}
+    try:
+        return values[string.strip().lower()]
+    except KeyError:
+        raise argparse.ArgumentTypeError(f"not true or false: {string!r}") from None
+
+
+def main():
     parser = argparse.ArgumentParser(
         description="Run package diagnosis on a list of packages"
     )
@@ -752,9 +764,10 @@ def main():
         "--diagnoses",
         type=str,
         nargs="+",
+        default=DFLT_DIAGNOSES,
         help=(
             f"The names of the diagnoses to run. Any combination of: {diagnoses_names}. "
-            "If not specified, all diagnoses will be run."
+            f"If not specified: {', '.join(name for name, _ in DFLT_DIAGNOSES)}."
         ),
     )
     parser.add_argument(
@@ -763,20 +776,19 @@ def main():
         default="dict",
         help=(
             "A factory for a store to store the results. "
-            "Can be a folder path (in which case a Files store will be created in that folder), "
-            'or "dict" (in which case a dict will be used), '
-            "or any other string (in which case a dict will be used)."
+            "Can be the path of an existing folder (the results are saved there, as json "
+            'files), or "dict" (they are only printed).'
         ),
     )
     parser.add_argument(
         "--install_pkg_if_not_installed",
-        type=bool,
+        type=_bool_arg,
         default=True,
         help="Whether to install the package if it is not installed",
     )
     parser.add_argument(
         "--verbose",
-        type=bool,
+        type=_bool_arg,
         default=True,
         help="Whether to print verbose output",
     )
@@ -784,11 +796,18 @@ def main():
     args = parser.parse_args()
 
     # run diagnose_pkgs
-    d = diagnose_pkgs(args.packages, args.diagnoses)
+    d = diagnose_pkgs(
+        args.packages,
+        args.diagnoses,
+        args.store_factory,
+        install_pkg_if_not_installed=args.install_pkg_if_not_installed,
+        verbose=args.verbose,
+    )
 
     # print the results
     print("------ RESULTS ------")
-    print(json.dumps(d, indent=2))
+    # of these packages only: the store may be a folder that holds others
+    print(json.dumps({pkg: d[pkg] for pkg in args.packages}, indent=2))
 
 
 # script to run diagnose_pkgs from the command line
