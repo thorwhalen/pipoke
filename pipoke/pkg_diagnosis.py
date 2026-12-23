@@ -737,7 +737,14 @@ def _bool_arg(string: str) -> bool:
     >>> _bool_arg("False"), _bool_arg("true")
     (False, True)
     """
-    values = {"true": True, "yes": True, "1": True, "false": False, "no": False, "0": False}
+    values = {
+        "true": True,
+        "yes": True,
+        "1": True,
+        "false": False,
+        "no": False,
+        "0": False,
+    }
     try:
         return values[string.strip().lower()]
     except KeyError:
