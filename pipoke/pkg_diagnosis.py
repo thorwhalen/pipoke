@@ -9,6 +9,7 @@ diagnose_pkgs.py (or the shell script diagnose-pkgs).
 
 """
 
+import argparse
 import os
 import sys
 import subprocess
@@ -740,12 +741,10 @@ def _bool_arg(string: str) -> bool:
     try:
         return values[string.strip().lower()]
     except KeyError:
-        raise ValueError(f"Not true or false: {string!r}") from None
+        raise argparse.ArgumentTypeError(f"not true or false: {string!r}") from None
 
 
 def main():
-    import argparse
-
     parser = argparse.ArgumentParser(
         description="Run package diagnosis on a list of packages"
     )
@@ -807,7 +806,8 @@ def main():
 
     # print the results
     print("------ RESULTS ------")
-    print(json.dumps(dict(d), indent=2))
+    # of these packages only: the store may be a folder that holds others
+    print(json.dumps({pkg: d[pkg] for pkg in args.packages}, indent=2))
 
 
 # script to run diagnose_pkgs from the command line
