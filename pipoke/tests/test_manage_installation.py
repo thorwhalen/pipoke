@@ -13,7 +13,7 @@ import pytest
 from pipoke import pkg_diagnosis
 from pipoke.pkg_diagnosis import manage_installation
 
-PIP = [sys.executable, "-m", "pip"]
+PIP = [sys.executable, *pkg_diagnosis._interpreter_flags(), "-m", "pip"]
 
 
 class _Calls(list):
@@ -87,3 +87,21 @@ def test_a_failed_uninstall_warns_and_keeps_the_block_error(pip_calls):
         with pytest.raises(RuntimeError, match="diagnosis failed"):
             with manage_installation("somepkg", verbose=False):
                 raise RuntimeError("diagnosis failed")
+
+
+def test_pip_runs_with_the_flags_that_shape_the_environment(monkeypatch):
+    flags = SimpleNamespace(isolated=0, ignore_environment=1, no_user_site=1)
+    monkeypatch.setattr(pkg_diagnosis.sys, "flags", flags)
+    assert pkg_diagnosis._interpreter_flags() == ["-E", "-s"]
+    monkeypatch.setattr(pkg_diagnosis.sys, "flags", SimpleNamespace(isolated=1))
+    assert pkg_diagnosis._interpreter_flags() == ["-I"]
+
+
+def test_a_failed_install_warning_carries_pip_output(pip_calls, monkeypatch):
+    def failing_run(argv, *args, **kwargs):
+        raise subprocess.CalledProcessError(1, argv, stderr=b"No matching distribution")
+
+    monkeypatch.setattr(pkg_diagnosis.subprocess, "run", failing_run)
+    with pytest.warns(UserWarning, match="No matching distribution"):
+        with manage_installation("somepkg", verbose=False):
+            pass
