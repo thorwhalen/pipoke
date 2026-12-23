@@ -256,6 +256,7 @@
 
 <span class="sd">"""</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
@@ -1037,9 +1038,20 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">yp</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_bool_arg</span><span class="p">(</span><span class="n">string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parse the value of a true/false option (``bool("False")`` is True).</span>
 
+<span class="sd">    &gt;&gt;&gt; _bool_arg("False"), _bool_arg("true")</span>
+<span class="sd">    (False, True)</span>
+<span class="sd">    """</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"true"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"yes"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"false"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"no"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">values</span><span class="p">[</span><span class="n">string</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentTypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"not true or false: </span><span class="si">{</span><span class="n">string</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
         <span class="n">description</span><span class="o">=</span><span class="s2">"Run package diagnosis on a list of packages"</span>
     <span class="p">)</span>
@@ -1059,9 +1071,10 @@
         <span class="s2">"--diagnoses"</span><span class="p">,</span>
         <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
         <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">DFLT_DIAGNOSES</span><span class="p">,</span>
         <span class="n">help</span><span class="o">=</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"The names of the diagnoses to run. Any combination of: </span><span class="si">{</span><span class="n">diagnoses_names</span><span class="si">}</span><span class="s2">. "</span>
-            <span class="s2">"If not specified, all diagnoses will be run."</span>
+            <span class="sa">f</span><span class="s2">"If not specified: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">DFLT_DIAGNOSES</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
@@ -1070,20 +1083,19 @@
         <span class="n">default</span><span class="o">=</span><span class="s2">"dict"</span><span class="p">,</span>
         <span class="n">help</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"A factory for a store to store the results. "</span>
-            <span class="s2">"Can be a folder path (in which case a Files store will be created in that folder), "</span>
-            <span class="s1">'or "dict" (in which case a dict will be used), '</span>
-            <span class="s2">"or any other string (in which case a dict will be used)."</span>
+            <span class="s2">"Can be the path of an existing folder (the results are saved there, as json "</span>
+            <span class="s1">'files), or "dict" (they are only printed).'</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
         <span class="s2">"--install_pkg_if_not_installed"</span><span class="p">,</span>
-        <span class="nb">type</span><span class="o">=</span><span class="nb">bool</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">_bool_arg</span><span class="p">,</span>
         <span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">help</span><span class="o">=</span><span class="s2">"Whether to install the package if it is not installed"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
         <span class="s2">"--verbose"</span><span class="p">,</span>
-        <span class="nb">type</span><span class="o">=</span><span class="nb">bool</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">_bool_arg</span><span class="p">,</span>
         <span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">help</span><span class="o">=</span><span class="s2">"Whether to print verbose output"</span><span class="p">,</span>
     <span class="p">)</span>
@@ -1091,11 +1103,18 @@
     <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
 
     <span class="c1"># run diagnose_pkgs</span>
-    <span class="n">d</span> <span class="o">=</span> <span class="n">diagnose_pkgs</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">packages</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">diagnoses</span><span class="p">)</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">diagnose_pkgs</span><span class="p">(</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">packages</span><span class="p">,</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">diagnoses</span><span class="p">,</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">store_factory</span><span class="p">,</span>
+        <span class="n">install_pkg_if_not_installed</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">install_pkg_if_not_installed</span><span class="p">,</span>
+        <span class="n">verbose</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">verbose</span><span class="p">,</span>
+    <span class="p">)</span>
 
     <span class="c1"># print the results</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"------ RESULTS ------"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+    <span class="c1"># of these packages only: the store may be a folder that holds others</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="n">pkg</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="n">pkg</span><span class="p">]</span> <span class="k">for</span> <span class="n">pkg</span> <span class="ow">in</span> <span class="n">args</span><span class="o">.</span><span class="n">packages</span><span class="p">},</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
 
 
 <span class="c1"># script to run diagnose_pkgs from the command line</span>
@@ -1129,7 +1148,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=b4d262a5"></script>
+</div><script src="../../_static/documentation_options.js?v=1d9216c3"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
