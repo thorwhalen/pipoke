@@ -38,7 +38,7 @@ Namely, this is used in functions like `releases`, `release_dates` etc. so
 that we can use them bother as fetcher+parser and as  parsers (giving them the
 same info dict we already fetched, so we don’t have to fetch the info twice).
 
-### pipoke.distribution.format_str_vals_of_dict(d, , max_formatting_loops=10, \*\*kwargs)
+### pipoke.distribution.format_str_vals_of_dict(d, `*`, max_formatting_loops=10, \*\*kwargs)
 
 Traverse the values of a dict and apply string formatting to them, recursively.
 

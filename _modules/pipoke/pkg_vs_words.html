@@ -246,6 +246,7 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for pipoke.pkg_vs_words</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""Compare package names with words (e.g. which package names are also dictionary words)."""</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
@@ -265,7 +266,7 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">standard_lib_module_names</span><span class="p">(</span>
     <span class="n">is_standard_lib_path</span><span class="o">=</span><span class="n">is_standard_lib_path</span><span class="p">,</span>
-    <span class="n">name_filt</span><span class="o">=</span><span class="k">lambda</span> <span class="n">name</span><span class="p">:</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'_'</span><span class="p">),</span>
+    <span class="n">name_filt</span><span class="o">=</span><span class="k">lambda</span> <span class="n">name</span><span class="p">:</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">),</span>
 <span class="p">):</span>
     <span class="k">return</span> <span class="nb">filter</span><span class="p">(</span>
         <span class="n">name_filt</span><span class="p">,</span>
@@ -283,37 +284,37 @@
 <span class="n">builtin_obj_names</span> <span class="o">=</span> <span class="p">{</span><span class="n">x</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="n">builtins</span><span class="p">)}</span>
 
 <span class="n">py_reserved_words</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">'and'</span><span class="p">,</span>
-    <span class="s1">'as'</span><span class="p">,</span>
-    <span class="s1">'assert'</span><span class="p">,</span>
-    <span class="s1">'break'</span><span class="p">,</span>
-    <span class="s1">'class'</span><span class="p">,</span>
-    <span class="s1">'continue'</span><span class="p">,</span>
-    <span class="s1">'def'</span><span class="p">,</span>
-    <span class="s1">'del'</span><span class="p">,</span>
-    <span class="s1">'elif'</span><span class="p">,</span>
-    <span class="s1">'else'</span><span class="p">,</span>
-    <span class="s1">'except'</span><span class="p">,</span>
-    <span class="s1">'exec'</span><span class="p">,</span>
-    <span class="s1">'finally'</span><span class="p">,</span>
-    <span class="s1">'for'</span><span class="p">,</span>
-    <span class="s1">'from'</span><span class="p">,</span>
-    <span class="s1">'global'</span><span class="p">,</span>
-    <span class="s1">'if'</span><span class="p">,</span>
-    <span class="s1">'import'</span><span class="p">,</span>
-    <span class="s1">'in'</span><span class="p">,</span>
-    <span class="s1">'is'</span><span class="p">,</span>
-    <span class="s1">'lambda'</span><span class="p">,</span>
-    <span class="s1">'not'</span><span class="p">,</span>
-    <span class="s1">'or'</span><span class="p">,</span>
-    <span class="s1">'pass'</span><span class="p">,</span>
-    <span class="s1">'print'</span><span class="p">,</span>
-    <span class="s1">'raise'</span><span class="p">,</span>
-    <span class="s1">'return'</span><span class="p">,</span>
-    <span class="s1">'try'</span><span class="p">,</span>
-    <span class="s1">'while'</span><span class="p">,</span>
-    <span class="s1">'with'</span><span class="p">,</span>
-    <span class="s1">'yield'</span><span class="p">,</span>
+    <span class="s2">"and"</span><span class="p">,</span>
+    <span class="s2">"as"</span><span class="p">,</span>
+    <span class="s2">"assert"</span><span class="p">,</span>
+    <span class="s2">"break"</span><span class="p">,</span>
+    <span class="s2">"class"</span><span class="p">,</span>
+    <span class="s2">"continue"</span><span class="p">,</span>
+    <span class="s2">"def"</span><span class="p">,</span>
+    <span class="s2">"del"</span><span class="p">,</span>
+    <span class="s2">"elif"</span><span class="p">,</span>
+    <span class="s2">"else"</span><span class="p">,</span>
+    <span class="s2">"except"</span><span class="p">,</span>
+    <span class="s2">"exec"</span><span class="p">,</span>
+    <span class="s2">"finally"</span><span class="p">,</span>
+    <span class="s2">"for"</span><span class="p">,</span>
+    <span class="s2">"from"</span><span class="p">,</span>
+    <span class="s2">"global"</span><span class="p">,</span>
+    <span class="s2">"if"</span><span class="p">,</span>
+    <span class="s2">"import"</span><span class="p">,</span>
+    <span class="s2">"in"</span><span class="p">,</span>
+    <span class="s2">"is"</span><span class="p">,</span>
+    <span class="s2">"lambda"</span><span class="p">,</span>
+    <span class="s2">"not"</span><span class="p">,</span>
+    <span class="s2">"or"</span><span class="p">,</span>
+    <span class="s2">"pass"</span><span class="p">,</span>
+    <span class="s2">"print"</span><span class="p">,</span>
+    <span class="s2">"raise"</span><span class="p">,</span>
+    <span class="s2">"return"</span><span class="p">,</span>
+    <span class="s2">"try"</span><span class="p">,</span>
+    <span class="s2">"while"</span><span class="p">,</span>
+    <span class="s2">"with"</span><span class="p">,</span>
+    <span class="s2">"yield"</span><span class="p">,</span>
 <span class="p">}</span>
 
 <span class="n">builtin_names</span> <span class="o">=</span> <span class="n">builtin_pkg_names</span> <span class="o">|</span> <span class="n">builtin_obj_names</span> <span class="o">|</span> <span class="n">py_reserved_words</span>
@@ -326,7 +327,7 @@
 
 
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">all_words</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">dpath</span><span class="p">(</span><span class="s1">'all_words.p'</span><span class="p">),</span> <span class="s1">'rb'</span><span class="p">))</span>
+    <span class="n">all_words</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">dpath</span><span class="p">(</span><span class="s2">"all_words.p"</span><span class="p">),</span> <span class="s2">"rb"</span><span class="p">))</span>
 <span class="k">except</span><span class="p">:</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">all_words</span> <span class="o">=</span> <span class="n">get_all_words_from_wordnet</span><span class="p">()</span>
@@ -337,7 +338,7 @@
         <span class="p">)</span>
         <span class="n">all_words</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
 
-<span class="n">simple_words</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">'[a-z]+$'</span><span class="p">)</span><span class="o">.</span><span class="n">match</span><span class="p">,</span> <span class="n">all_words</span><span class="p">))</span>
+<span class="n">simple_words</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">"[a-z]+$"</span><span class="p">)</span><span class="o">.</span><span class="n">match</span><span class="p">,</span> <span class="n">all_words</span><span class="p">))</span>
 
 <span class="n">pypi_pkg_names</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">pkg_name_stub</span><span class="p">)</span>
 <span class="n">pkg_names</span> <span class="o">=</span> <span class="n">pypi_pkg_names</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">builtin_names</span><span class="p">)</span>  <span class="c1"># pypi + builtin pkg names</span>
@@ -348,17 +349,17 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">str_for_func</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
     <span class="n">s</span> <span class="o">=</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span>
-    <span class="k">if</span> <span class="n">s</span> <span class="o">!=</span> <span class="s1">'&lt;lambda&gt;'</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">s</span> <span class="o">!=</span> <span class="s2">"&lt;lambda&gt;"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">s</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">fs</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">getsource</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
-        <span class="n">fs</span> <span class="o">=</span> <span class="n">fs</span><span class="p">[:</span> <span class="n">fs</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)]</span>
-        <span class="n">lambda_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">'.+lambda (.+)'</span><span class="p">)</span>
+        <span class="n">fs</span> <span class="o">=</span> <span class="n">fs</span><span class="p">[:</span> <span class="n">fs</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)]</span>
+        <span class="n">lambda_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">".+lambda (.+)"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">lambda_re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">fs</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">disp_str_for_counts</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">pkgs</span><span class="p">,</span> <span class="n">pkgs_words</span><span class="p">):</span>
-    <span class="n">s</span> <span class="o">=</span> <span class="s1">''</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="s2">""</span>
     <span class="n">s</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">)</span><span class="si">}</span><span class="s2"> words"</span>
     <span class="n">s</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pkgs</span><span class="p">)</span><span class="si">}</span><span class="s2"> package names"</span>
     <span class="n">s</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pkgs_words</span><span class="p">)</span><span class="si">}</span><span class="s2"> that are both"</span>
@@ -394,7 +395,7 @@
 
 <div class="viewcode-block" id="is_not_a_pkg_name">
 <a class="viewcode-back" href="../../_autosummary/pipoke.pkg_vs_words.html#pipoke.is_not_a_pkg_name">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">is_not_a_pkg_name</span><span class="p">(</span><span class="n">regex</span><span class="o">=</span><span class="s1">'.*'</span><span class="p">,</span> <span class="n">words</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_not_a_pkg_name</span><span class="p">(</span><span class="n">regex</span><span class="o">=</span><span class="s2">".*"</span><span class="p">,</span> <span class="n">words</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Filter words, keeping only those that are not already pypi package names.</span>
 <span class="sd">    :param regex: Extra (regular expression) filter to apply</span>
@@ -403,7 +404,7 @@
 <span class="sd">    """</span>
     <span class="n">words</span> <span class="o">=</span> <span class="n">words</span> <span class="ow">or</span> <span class="n">simple_words</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="n">words</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">w</span><span class="p">:</span> <span class="n">w</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">words</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)))</span>
+        <span class="n">words</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">w</span><span class="p">:</span> <span class="n">w</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">words</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)))</span>
     <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">regex</span><span class="p">)</span><span class="o">.</span><span class="n">match</span><span class="p">,</span> <span class="n">words</span><span class="p">))</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">pkg_names</span><span class="p">)</span></div>
 
 </pre></div>
@@ -434,7 +435,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=5cf12315"></script>
+</div><script src="../../_static/documentation_options.js?v=b4d262a5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

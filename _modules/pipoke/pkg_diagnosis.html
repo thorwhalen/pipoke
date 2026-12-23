@@ -246,7 +246,7 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for pipoke.pkg_diagnosis</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""Pip installed package diagnosis</span>
-<span class="sd">The tools here will help you install and diagnose packages in a test virtual </span>
+<span class="sd">The tools here will help you install and diagnose packages in a test virtual</span>
 <span class="sd">environment.</span>
 
 <span class="sd">Here, checkout diagnose_pkgs, which takes a list of packages and runs a list of</span>
@@ -259,6 +259,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pkg_metadata</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -279,7 +280,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Returns the path of the current virtual environment the function is called from</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'VIRTUAL_ENV'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"VIRTUAL_ENV"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div>
 
 
 
@@ -296,11 +297,11 @@
 
 <div class="viewcode-block" id="virtualenv_path">
 <a class="viewcode-back" href="../../_autosummary/pipoke.pkg_diagnosis.html#pipoke.pkg_diagnosis.virtualenv_path">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">virtualenv_path</span><span class="p">(</span><span class="n">virtual_env</span><span class="p">,</span> <span class="n">virtual_envs_dir</span><span class="o">=</span><span class="s1">''</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">virtualenv_path</span><span class="p">(</span><span class="n">virtual_env</span><span class="p">,</span> <span class="n">virtual_envs_dir</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get the path of a virtual environment given its name.</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">fullpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">virtual_envs_dir</span> <span class="ow">or</span> <span class="s1">''</span><span class="p">,</span> <span class="n">virtual_env</span><span class="p">))</span></div>
+    <span class="k">return</span> <span class="n">fullpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">virtual_envs_dir</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span> <span class="n">virtual_env</span><span class="p">))</span></div>
 
 
 
@@ -308,7 +309,7 @@
 <a class="viewcode-back" href="../../_autosummary/pipoke.pkg_diagnosis.html#pipoke.pkg_diagnosis.create_virtualenv">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">create_virtualenv</span><span class="p">(</span>
     <span class="n">virtual_env</span><span class="o">=</span><span class="n">DFLT_TEST_ENV</span><span class="p">,</span>
-    <span class="n">virtual_envs_dir</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+    <span class="n">virtual_envs_dir</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
 <span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create a virtual environment using specified managers if it doesn't exist.</span>
@@ -322,7 +323,7 @@
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"INFO: Virtual environment already exists: </span><span class="si">{</span><span class="n">virtual_env</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"INFO: Creating virtual environment: </span><span class="si">{</span><span class="n">virtual_env</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s1">'-m'</span><span class="p">,</span> <span class="s1">'venv'</span><span class="p">,</span> <span class="n">virtual_env</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"venv"</span><span class="p">,</span> <span class="n">virtual_env</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">virtual_env</span>  <span class="c1"># Exit the function if venv succeeded</span></div>
 
@@ -335,14 +336,14 @@
 <span class="sd">    Activate a virtual environment given its path.</span>
 <span class="sd">    """</span>
     <span class="c1"># Determine the current shell</span>
-    <span class="n">shell</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s1">'SHELL'</span><span class="p">))</span>
+    <span class="n">shell</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"SHELL"</span><span class="p">))</span>
 
-    <span class="k">if</span> <span class="n">shell</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'bash'</span><span class="p">,</span> <span class="s1">'zsh'</span><span class="p">):</span>
-        <span class="n">activation_script</span> <span class="o">=</span> <span class="s1">'activate'</span>
-    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s1">'fish'</span><span class="p">:</span>
-        <span class="n">activation_script</span> <span class="o">=</span> <span class="s1">'activate.fish'</span>
-    <span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s1">'win32'</span><span class="p">:</span>
-        <span class="n">activation_script</span> <span class="o">=</span> <span class="s1">'Scripts/activate.bat'</span>
+    <span class="k">if</span> <span class="n">shell</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"bash"</span><span class="p">,</span> <span class="s2">"zsh"</span><span class="p">):</span>
+        <span class="n">activation_script</span> <span class="o">=</span> <span class="s2">"activate"</span>
+    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"fish"</span><span class="p">:</span>
+        <span class="n">activation_script</span> <span class="o">=</span> <span class="s2">"activate.fish"</span>
+    <span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">"win32"</span><span class="p">:</span>
+        <span class="n">activation_script</span> <span class="o">=</span> <span class="s2">"Scripts/activate.bat"</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"Unsupported shell or platform"</span><span class="p">)</span>
 
@@ -371,7 +372,7 @@
     <span class="k">try</span><span class="p">:</span>
         <span class="n">capture_output</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">verbose</span>
         <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-            <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">virtual_env</span><span class="p">,</span> <span class="s1">'bin'</span><span class="p">,</span> <span class="s1">'pip'</span><span class="p">),</span> <span class="s1">'install'</span><span class="p">,</span> <span class="n">pkg_name</span><span class="p">],</span>
+            <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">virtual_env</span><span class="p">,</span> <span class="s2">"bin"</span><span class="p">,</span> <span class="s2">"pip"</span><span class="p">),</span> <span class="s2">"install"</span><span class="p">,</span> <span class="n">pkg_name</span><span class="p">],</span>
             <span class="n">capture_output</span><span class="o">=</span><span class="n">capture_output</span><span class="p">,</span>
             <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
@@ -409,11 +410,11 @@
 <span class="sd">    installed.</span>
 <span class="sd">    """</span>
     <span class="n">dist_name</span> <span class="o">=</span> <span class="n">_distribution_name</span><span class="p">(</span><span class="n">pkg_name</span><span class="p">)</span>
-    <span class="n">dist_location</span> <span class="o">=</span> <span class="n">pkg_metadata</span><span class="o">.</span><span class="n">distribution</span><span class="p">(</span><span class="n">dist_name</span><span class="p">)</span><span class="o">.</span><span class="n">locate_file</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
+    <span class="n">dist_location</span> <span class="o">=</span> <span class="n">pkg_metadata</span><span class="o">.</span><span class="n">distribution</span><span class="p">(</span><span class="n">dist_name</span><span class="p">)</span><span class="o">.</span><span class="n">locate_file</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
     <span class="c1"># realpath: the metadata API can hand back a path relative to a relative</span>
     <span class="c1"># sys.path entry (the cwd, notably), and this value is passed on to os.walk,</span>
     <span class="c1"># to unittest discovery, and to a pytest subprocess.</span>
-    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">dist_location</span><span class="p">),</span> <span class="n">dist_name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'-'</span><span class="p">,</span> <span class="s1">'_'</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">dist_location</span><span class="p">),</span> <span class="n">dist_name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">))</span>
 
 
 <div class="viewcode-block" id="is_package_installed">
@@ -435,10 +436,10 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">dflt_pkg_diagnosis</span><span class="p">(</span><span class="n">imported_pkg</span><span class="p">):</span>
     <span class="n">non_dunder_attributes</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">attr</span> <span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="n">imported_pkg</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">attr</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'__'</span><span class="p">)</span>
+        <span class="n">attr</span> <span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="n">imported_pkg</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">attr</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)</span>
     <span class="p">]</span>
     <span class="k">return</span> <span class="p">{</span>
-        <span class="s1">'non_dunder_attributes_count'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">non_dunder_attributes</span><span class="p">),</span>
+        <span class="s2">"non_dunder_attributes_count"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">non_dunder_attributes</span><span class="p">),</span>
     <span class="p">}</span>
 
 
@@ -465,8 +466,8 @@
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="p">{</span>
-        <span class="s1">'total_files'</span><span class="p">:</span> <span class="n">total_files</span><span class="p">,</span>
-        <span class="s1">'total_bytes'</span><span class="p">:</span> <span class="n">total_bytes</span><span class="p">,</span>
+        <span class="s2">"total_files"</span><span class="p">:</span> <span class="n">total_files</span><span class="p">,</span>
+        <span class="s2">"total_bytes"</span><span class="p">:</span> <span class="n">total_bytes</span><span class="p">,</span>
         <span class="c1"># Add other useful information here</span>
     <span class="p">}</span>
 
@@ -505,9 +506,9 @@
         <span class="c1"># Run doctests using doctest module</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">doctest_results</span> <span class="o">=</span> <span class="n">doctest</span><span class="o">.</span><span class="n">testmod</span><span class="p">(</span><span class="n">pkg_name</span><span class="p">)</span>
-            <span class="n">test_diagnoses</span><span class="p">[</span><span class="s1">'doctest_results'</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s1">'attempts'</span><span class="p">:</span> <span class="n">doctest_results</span><span class="o">.</span><span class="n">attempted</span><span class="p">,</span>
-                <span class="s1">'failures'</span><span class="p">:</span> <span class="n">doctest_results</span><span class="o">.</span><span class="n">failed</span><span class="p">,</span>
+            <span class="n">test_diagnoses</span><span class="p">[</span><span class="s2">"doctest_results"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"attempts"</span><span class="p">:</span> <span class="n">doctest_results</span><span class="o">.</span><span class="n">attempted</span><span class="p">,</span>
+                <span class="s2">"failures"</span><span class="p">:</span> <span class="n">doctest_results</span><span class="o">.</span><span class="n">failed</span><span class="p">,</span>
             <span class="p">}</span>
         <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">pass</span>
@@ -517,18 +518,18 @@
         <span class="n">suite</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">discover</span><span class="p">(</span><span class="n">pkg_folder</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="s2">"test_*.py"</span><span class="p">)</span>
         <span class="n">unittest_runner</span> <span class="o">=</span> <span class="n">unittest</span><span class="o">.</span><span class="n">TextTestRunner</span><span class="p">(</span><span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
         <span class="n">unittest_result</span> <span class="o">=</span> <span class="n">unittest_runner</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">suite</span><span class="p">)</span>
-        <span class="n">test_diagnoses</span><span class="p">[</span><span class="s1">'unittest_results'</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s1">'total_tests_found'</span><span class="p">:</span> <span class="n">unittest_result</span><span class="o">.</span><span class="n">testsRun</span><span class="p">,</span>
-            <span class="s1">'total_failures'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">unittest_result</span><span class="o">.</span><span class="n">failures</span><span class="p">),</span>
-            <span class="s1">'total_errors'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">unittest_result</span><span class="o">.</span><span class="n">errors</span><span class="p">),</span>
+        <span class="n">test_diagnoses</span><span class="p">[</span><span class="s2">"unittest_results"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"total_tests_found"</span><span class="p">:</span> <span class="n">unittest_result</span><span class="o">.</span><span class="n">testsRun</span><span class="p">,</span>
+            <span class="s2">"total_failures"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">unittest_result</span><span class="o">.</span><span class="n">failures</span><span class="p">),</span>
+            <span class="s2">"total_errors"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">unittest_result</span><span class="o">.</span><span class="n">errors</span><span class="p">),</span>
         <span class="p">}</span>
 
         <span class="k">try</span><span class="p">:</span>
             <span class="c1"># Run pytest tests within the virtual environment</span>
             <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">virtual_env</span><span class="p">,</span> <span class="s1">'bin'</span><span class="p">,</span> <span class="s1">'python'</span><span class="p">),</span>
-                <span class="s1">'-m'</span><span class="p">,</span>
-                <span class="s1">'pytest'</span><span class="p">,</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">virtual_env</span><span class="p">,</span> <span class="s2">"bin"</span><span class="p">,</span> <span class="s2">"python"</span><span class="p">),</span>
+                <span class="s2">"-m"</span><span class="p">,</span>
+                <span class="s2">"pytest"</span><span class="p">,</span>
                 <span class="n">pkg_folder</span><span class="p">,</span>
             <span class="p">]</span>
             <span class="c1"># Capture the output for analysis if needed</span>
@@ -544,10 +545,10 @@
             <span class="n">failed_tests</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"FAILED"</span><span class="p">)</span>
 
             <span class="c1"># Get test diagnoses</span>
-            <span class="n">test_diagnoses</span><span class="p">[</span><span class="s1">'pytest_results'</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s1">'total_tests_found'</span><span class="p">:</span> <span class="n">passed_tests</span> <span class="o">+</span> <span class="n">failed_tests</span><span class="p">,</span>
-                <span class="s1">'total_passed_tests'</span><span class="p">:</span> <span class="n">passed_tests</span><span class="p">,</span>
-                <span class="s1">'total_failed_tests'</span><span class="p">:</span> <span class="n">failed_tests</span><span class="p">,</span>
+            <span class="n">test_diagnoses</span><span class="p">[</span><span class="s2">"pytest_results"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"total_tests_found"</span><span class="p">:</span> <span class="n">passed_tests</span> <span class="o">+</span> <span class="n">failed_tests</span><span class="p">,</span>
+                <span class="s2">"total_passed_tests"</span><span class="p">:</span> <span class="n">passed_tests</span><span class="p">,</span>
+                <span class="s2">"total_failed_tests"</span><span class="p">:</span> <span class="n">failed_tests</span><span class="p">,</span>
             <span class="p">}</span>
         <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span> <span class="ow">or</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">pass</span>
@@ -559,7 +560,7 @@
 
 
 
-<span class="n">URL_PATTERN</span> <span class="o">=</span> <span class="s1">'https://pypi.python.org/pypi/</span><span class="si">{package}</span><span class="s1">/json'</span>
+<span class="n">URL_PATTERN</span> <span class="o">=</span> <span class="s2">"https://pypi.python.org/pypi/</span><span class="si">{package}</span><span class="s2">/json"</span>
 
 
 <span class="c1"># Note: Also found in pipoke.distribution and yb package</span>
@@ -597,25 +598,25 @@
     <span class="n">info_dict</span> <span class="o">=</span> <span class="n">json_package_info</span><span class="p">(</span><span class="n">pkg_name</span><span class="p">)</span>
     <span class="n">extractor</span> <span class="o">=</span> <span class="n">path_get</span><span class="o">.</span><span class="n">paths_getter</span><span class="p">(</span>
         <span class="p">[</span>
-            <span class="s1">'info.description'</span><span class="p">,</span>
-            <span class="s1">'info.summary'</span><span class="p">,</span>
-            <span class="s1">'info.author'</span><span class="p">,</span>
-            <span class="s1">'info.version'</span><span class="p">,</span>
-            <span class="s1">'info.project_urls'</span><span class="p">,</span>
-            <span class="s1">'info.home_page'</span><span class="p">,</span>
-            <span class="s1">'releases'</span><span class="p">,</span>
+            <span class="s2">"info.description"</span><span class="p">,</span>
+            <span class="s2">"info.summary"</span><span class="p">,</span>
+            <span class="s2">"info.author"</span><span class="p">,</span>
+            <span class="s2">"info.version"</span><span class="p">,</span>
+            <span class="s2">"info.project_urls"</span><span class="p">,</span>
+            <span class="s2">"info.home_page"</span><span class="p">,</span>
+            <span class="s2">"releases"</span><span class="p">,</span>
         <span class="p">],</span>
         <span class="n">on_error</span><span class="o">=</span><span class="n">path_get</span><span class="o">.</span><span class="n">return_none_on_error</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">d</span> <span class="o">=</span> <span class="n">extractor</span><span class="p">(</span><span class="n">info_dict</span><span class="p">)</span>
-    <span class="n">releases</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'releases'</span><span class="p">,</span> <span class="p">())</span>
-    <span class="n">d</span><span class="p">[</span><span class="s1">'n_releases'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">releases</span><span class="p">)</span>
+    <span class="n">releases</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"releases"</span><span class="p">,</span> <span class="p">())</span>
+    <span class="n">d</span><span class="p">[</span><span class="s2">"n_releases"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">releases</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">releases</span><span class="p">:</span>
-        <span class="n">release</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">releases</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s1">'info.version'</span><span class="p">]]),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">release</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">releases</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"info.version"</span><span class="p">]]),</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">release</span><span class="p">:</span>
-            <span class="n">d</span><span class="p">[</span><span class="s1">'last_release.size'</span><span class="p">]</span> <span class="o">=</span> <span class="n">release</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'size'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="n">d</span><span class="p">[</span><span class="s1">'last_relase.upload_time_iso_8601'</span><span class="p">]</span> <span class="o">=</span> <span class="n">release</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-                <span class="s1">'upload_time_iso_8601'</span><span class="p">,</span> <span class="kc">None</span>
+            <span class="n">d</span><span class="p">[</span><span class="s2">"last_release.size"</span><span class="p">]</span> <span class="o">=</span> <span class="n">release</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">d</span><span class="p">[</span><span class="s2">"last_relase.upload_time_iso_8601"</span><span class="p">]</span> <span class="o">=</span> <span class="n">release</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+                <span class="s2">"upload_time_iso_8601"</span><span class="p">,</span> <span class="kc">None</span>
             <span class="p">)</span>
     <span class="k">return</span> <span class="n">d</span>
 
@@ -629,14 +630,14 @@
 <span class="c1"># default diagnoses,</span>
 <span class="c1"># as a tuple of (name, diagnosis_func) pairs because python still has no frozendict!</span>
 <span class="n">DFLT_DIAGNOSES</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="p">(</span><span class="s1">'json_info'</span><span class="p">,</span> <span class="n">dflt_json_info_extractor</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">'pkg_diagnosis_result'</span><span class="p">,</span> <span class="n">run_pkg_diagnosis</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">'pkg_folder_diagnosis_result'</span><span class="p">,</span> <span class="n">run_folder_diagnosis</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">'test_diagnosis_result'</span><span class="p">,</span> <span class="n">run_pkg_tests</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"json_info"</span><span class="p">,</span> <span class="n">dflt_json_info_extractor</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"pkg_diagnosis_result"</span><span class="p">,</span> <span class="n">run_pkg_diagnosis</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"pkg_folder_diagnosis_result"</span><span class="p">,</span> <span class="n">run_folder_diagnosis</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"test_diagnosis_result"</span><span class="p">,</span> <span class="n">run_pkg_tests</span><span class="p">),</span>
 <span class="p">)</span>
 
 <span class="n">diagnosis_funcs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">DFLT_DIAGNOSES</span><span class="p">)</span>
-<span class="n">diagnosis_funcs</span><span class="p">[</span><span class="s1">'all_json_info'</span><span class="p">]</span> <span class="o">=</span> <span class="n">json_package_info</span>
+<span class="n">diagnosis_funcs</span><span class="p">[</span><span class="s2">"all_json_info"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json_package_info</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_diagnoses</span><span class="p">(</span><span class="n">diagnoses</span><span class="p">:</span> <span class="n">Diagnoses</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DiagnosisDict</span><span class="p">:</span>
@@ -686,7 +687,7 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_store_factory</span><span class="p">(</span><span class="n">store_factory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Settable</span><span class="p">]):</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">store_factory</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">store_factory</span> <span class="o">==</span> <span class="s1">'dict'</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">store_factory</span> <span class="o">==</span> <span class="s2">"dict"</span><span class="p">:</span>
             <span class="n">store_factory</span> <span class="o">=</span> <span class="nb">dict</span>
         <span class="k">elif</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">store_factory</span><span class="p">):</span>
             <span class="n">dirpath</span> <span class="o">=</span> <span class="n">store_factory</span>
@@ -778,25 +779,75 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_interpreter_flags</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""The running Python's flags that shape which packages it sees.</span>
+
+<span class="sd">    ``-I`` implies the others; ``-S`` is not passed on, since pip lives in</span>
+<span class="sd">    site-packages.</span>
+<span class="sd">    """</span>
+    <span class="n">flags</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">flags</span>
+    <span class="k">if</span> <span class="n">flags</span><span class="o">.</span><span class="n">isolated</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s2">"-I"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="p">[</span><span class="s2">"-E"</span><span class="p">]</span> <span class="o">*</span> <span class="nb">bool</span><span class="p">(</span><span class="n">flags</span><span class="o">.</span><span class="n">ignore_environment</span><span class="p">)</span>
+        <span class="o">+</span> <span class="p">[</span><span class="s2">"-s"</span><span class="p">]</span> <span class="o">*</span> <span class="nb">bool</span><span class="p">(</span><span class="n">flags</span><span class="o">.</span><span class="n">no_user_site</span><span class="p">)</span>
+        <span class="o">+</span> <span class="p">[</span><span class="s2">"-P"</span><span class="p">]</span> <span class="o">*</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">flags</span><span class="p">,</span> <span class="s2">"safe_path"</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>  <span class="c1"># Python 3.11+</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pip</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run the running Python's pip, with the same isolation flags."""</span>
+    <span class="k">return</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="o">*</span><span class="n">_interpreter_flags</span><span class="p">(),</span> <span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"pip"</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">],</span>
+        <span class="n">capture_output</span><span class="o">=</span><span class="ow">not</span> <span class="n">verbose</span><span class="p">,</span>
+        <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pip_failure</span><span class="p">(</span><span class="n">e</span><span class="p">:</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The error, with the end of pip's error output when it was captured."""</span>
+    <span class="n">stderr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">e</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">stderr</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)</span> <span class="k">else</span> <span class="n">e</span><span class="o">.</span><span class="n">stderr</span>
+    <span class="p">)</span>
+    <span class="n">stderr</span> <span class="o">=</span> <span class="p">(</span><span class="n">stderr</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">stderr</span><span class="p">[</span><span class="o">-</span><span class="mi">1000</span><span class="p">:]</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">stderr</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="manage_installation">
+<a class="viewcode-back" href="../../_autosummary/pipoke.pkg_diagnosis.html#pipoke.pkg_diagnosis.manage_installation">[docs]</a>
 <span class="nd">@contextmanager</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">manage_installation</span><span class="p">(</span><span class="n">pkg_name</span><span class="p">,</span> <span class="n">install_pkg_if_not_installed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Make ``pkg_name`` available for the block, and remove it after if this added it.</span>
+
+<span class="sd">    The check, the install and the uninstall all use the running Python's</span>
+<span class="sd">    environment (``sys.executable -m pip``). Only a package this call installed is</span>
+<span class="sd">    uninstalled; a failed install is reported with a warning and uninstalls nothing.</span>
+<span class="sd">    Dependencies the install brought in stay installed. Yields whether the package was</span>
+<span class="sd">    already installed.</span>
+<span class="sd">    """</span>
+    <span class="n">pkg_was_in_environment</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">installed_here</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">pkg_was_in_environment</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="k">if</span> <span class="n">install_pkg_if_not_installed</span><span class="p">:</span>
             <span class="n">pkg_was_in_environment</span> <span class="o">=</span> <span class="n">is_package_installed</span><span class="p">(</span><span class="n">pkg_name</span><span class="p">)</span>
-
-            <span class="c1"># Install the package if not in the environment</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">pkg_was_in_environment</span><span class="p">:</span>
-                <span class="n">install_package</span><span class="p">(</span><span class="n">pkg_name</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span>
-
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">_pip</span><span class="p">(</span><span class="s2">"install"</span><span class="p">,</span> <span class="n">pkg_name</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span>
+                    <span class="n">installed_here</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"pip could not install </span><span class="si">{</span><span class="n">pkg_name</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">_pip_failure</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+                    <span class="p">)</span>
         <span class="k">yield</span> <span class="n">pkg_was_in_environment</span>
-
     <span class="k">finally</span><span class="p">:</span>
-        <span class="c1"># Uninstall the package if it was installed in this process</span>
-        <span class="k">if</span> <span class="n">install_pkg_if_not_installed</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">pkg_was_in_environment</span><span class="p">:</span>
-            <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-                <span class="p">[</span><span class="s1">'pip'</span><span class="p">,</span> <span class="s1">'uninstall'</span><span class="p">,</span> <span class="s1">'-y'</span><span class="p">,</span> <span class="n">pkg_name</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="ow">not</span> <span class="n">verbose</span>
-            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">installed_here</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">_pip</span><span class="p">(</span><span class="s2">"uninstall"</span><span class="p">,</span> <span class="s2">"-y"</span><span class="p">,</span> <span class="n">_distribution_name</span><span class="p">(</span><span class="n">pkg_name</span><span class="p">),</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"pip could not uninstall </span><span class="si">{</span><span class="n">pkg_name</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">_pip_failure</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span></div>
+
 
 
 <div class="viewcode-block" id="diagnose_pkg">
@@ -865,7 +916,7 @@
 <a class="viewcode-back" href="../../_autosummary/pipoke.pkg_diagnosis.html#pipoke.pkg_diagnosis.virtualenv_manager">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">virtualenv_manager</span><span class="p">(</span>
     <span class="n">virtual_env</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">virtual_envs_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span><span class="p">,</span>  <span class="c1"># empty string will have the effect of looking in the current directory</span>
+    <span class="n">virtual_envs_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>  <span class="c1"># empty string will have the effect of looking in the current directory</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Check if a virtual environment was created using a specific manager,</span>
@@ -876,17 +927,17 @@
 <span class="sd">    :return: The name of the virtual environment manager if found, None otherwise</span>
 
 <span class="sd">    """</span>
-    <span class="n">virtual_envs_dir</span> <span class="o">=</span> <span class="n">virtual_envs_dir</span> <span class="ow">or</span> <span class="s1">''</span>
+    <span class="n">virtual_envs_dir</span> <span class="o">=</span> <span class="n">virtual_envs_dir</span> <span class="ow">or</span> <span class="s2">""</span>
     <span class="n">virtual_env_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">virtual_envs_dir</span><span class="p">,</span> <span class="n">virtual_env</span><span class="p">)</span>
     <span class="c1"># Check if it's a venv-created virtual environment</span>
-    <span class="n">venv_marker</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">virtual_env_path</span><span class="p">,</span> <span class="s1">'pyvenv.cfg'</span><span class="p">)</span>
+    <span class="n">venv_marker</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">virtual_env_path</span><span class="p">,</span> <span class="s2">"pyvenv.cfg"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">venv_marker</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s1">'venv'</span>
+        <span class="k">return</span> <span class="s2">"venv"</span>
 
     <span class="c1"># Check if it's a pyenv-created virtual environment</span>
-    <span class="n">pyenv_version_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">virtual_env_path</span><span class="p">,</span> <span class="s1">'.python-version'</span><span class="p">)</span>
+    <span class="n">pyenv_version_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">virtual_env_path</span><span class="p">,</span> <span class="s2">".python-version"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">pyenv_version_file</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s1">'pyenv'</span>
+        <span class="k">return</span> <span class="s2">"pyenv"</span>
 
     <span class="k">return</span> <span class="kc">None</span></div>
 
@@ -899,7 +950,7 @@
 <span class="sd">    Check if pyenv is installed.</span>
 <span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s1">'pyenv'</span><span class="p">,</span> <span class="s1">'--version'</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"pyenv"</span><span class="p">,</span> <span class="s2">"--version"</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">True</span>
     <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">False</span></div>
@@ -927,7 +978,7 @@
 
     <span class="c1"># Create the virtual environment</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s1">'pyenv'</span><span class="p">,</span> <span class="s1">'virtualenv'</span><span class="p">,</span> <span class="n">virtual_environment_name</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"pyenv"</span><span class="p">,</span> <span class="s2">"virtualenv"</span><span class="p">,</span> <span class="n">virtual_environment_name</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">get_pyenv_virtualenv_path</span><span class="p">(</span><span class="n">virtual_environment_name</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">False</span></div>
@@ -953,7 +1004,7 @@
 
     <span class="c1"># Activate the virtual environment</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s1">'pyenv'</span><span class="p">,</span> <span class="s1">'activate'</span><span class="p">,</span> <span class="n">virtual_environment_name</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"pyenv"</span><span class="p">,</span> <span class="s2">"activate"</span><span class="p">,</span> <span class="n">virtual_environment_name</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Failed to activate the virtual environment"</span><span class="p">)</span></div>
 
@@ -967,10 +1018,8 @@
 <span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="c1"># Run the pyenv virtualenv-prefix command and capture the output</span>
-        <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'pyenv'</span><span class="p">,</span> <span class="s1">'virtualenv-prefix'</span><span class="p">,</span> <span class="n">virtual_environment_name</span><span class="p">]</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-            <span class="n">cmd</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span>
-        <span class="p">)</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"pyenv"</span><span class="p">,</span> <span class="s2">"virtualenv-prefix"</span><span class="p">,</span> <span class="n">virtual_environment_name</span><span class="p">]</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
         <span class="c1"># Check if the command was successful and has output</span>
         <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returncode</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">result</span><span class="o">.</span><span class="n">stdout</span><span class="p">:</span>
@@ -992,51 +1041,51 @@
     <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
 
     <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
-        <span class="n">description</span><span class="o">=</span><span class="s1">'Run package diagnosis on a list of packages'</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Run package diagnosis on a list of packages"</span>
     <span class="p">)</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s1">'packages'</span><span class="p">,</span>
-        <span class="n">metavar</span><span class="o">=</span><span class="s1">'package'</span><span class="p">,</span>
+        <span class="s2">"packages"</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"package"</span><span class="p">,</span>
         <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
-        <span class="n">nargs</span><span class="o">=</span><span class="s1">'+'</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
         <span class="n">help</span><span class="o">=</span><span class="p">(</span>
-            <span class="s1">'The names of the packages to diagnose. Could be a single package name or '</span>
-            <span class="s1">'multiple package names separated by strings. Could also be a local '</span>
-            <span class="s1">'filepath to a requirements file (any file whose lines are pip installable)'</span>
+            <span class="s2">"The names of the packages to diagnose. Could be a single package name or "</span>
+            <span class="s2">"multiple package names separated by strings. Could also be a local "</span>
+            <span class="s2">"filepath to a requirements file (any file whose lines are pip installable)"</span>
         <span class="p">),</span>
     <span class="p">)</span>
-    <span class="n">diagnoses_names</span> <span class="o">=</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">diagnosis_funcs</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+    <span class="n">diagnoses_names</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">diagnosis_funcs</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s1">'--diagnoses'</span><span class="p">,</span>
+        <span class="s2">"--diagnoses"</span><span class="p">,</span>
         <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
-        <span class="n">nargs</span><span class="o">=</span><span class="s1">'+'</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
         <span class="n">help</span><span class="o">=</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s1">'The names of the diagnoses to run. Any combination of: </span><span class="si">{</span><span class="n">diagnoses_names</span><span class="si">}</span><span class="s1">. '</span>
-            <span class="s1">'If not specified, all diagnoses will be run.'</span>
+            <span class="sa">f</span><span class="s2">"The names of the diagnoses to run. Any combination of: </span><span class="si">{</span><span class="n">diagnoses_names</span><span class="si">}</span><span class="s2">. "</span>
+            <span class="s2">"If not specified, all diagnoses will be run."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s1">'--store_factory'</span><span class="p">,</span>
+        <span class="s2">"--store_factory"</span><span class="p">,</span>
         <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
-        <span class="n">default</span><span class="o">=</span><span class="s1">'dict'</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"dict"</span><span class="p">,</span>
         <span class="n">help</span><span class="o">=</span><span class="p">(</span>
-            <span class="s1">'A factory for a store to store the results. '</span>
-            <span class="s1">'Can be a folder path (in which case a Files store will be created in that folder), '</span>
+            <span class="s2">"A factory for a store to store the results. "</span>
+            <span class="s2">"Can be a folder path (in which case a Files store will be created in that folder), "</span>
             <span class="s1">'or "dict" (in which case a dict will be used), '</span>
-            <span class="s1">'or any other string (in which case a dict will be used).'</span>
+            <span class="s2">"or any other string (in which case a dict will be used)."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s1">'--install_pkg_if_not_installed'</span><span class="p">,</span>
+        <span class="s2">"--install_pkg_if_not_installed"</span><span class="p">,</span>
         <span class="nb">type</span><span class="o">=</span><span class="nb">bool</span><span class="p">,</span>
         <span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s1">'Whether to install the package if it is not installed'</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Whether to install the package if it is not installed"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s1">'--verbose'</span><span class="p">,</span>
+        <span class="s2">"--verbose"</span><span class="p">,</span>
         <span class="nb">type</span><span class="o">=</span><span class="nb">bool</span><span class="p">,</span>
         <span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s1">'Whether to print verbose output'</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Whether to print verbose output"</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
@@ -1045,12 +1094,12 @@
     <span class="n">d</span> <span class="o">=</span> <span class="n">diagnose_pkgs</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">packages</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">diagnoses</span><span class="p">)</span>
 
     <span class="c1"># print the results</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">'------ RESULTS ------'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"------ RESULTS ------"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
 
 
 <span class="c1"># script to run diagnose_pkgs from the command line</span>
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </pre></div>
         </article>
@@ -1080,7 +1129,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=5cf12315"></script>
+</div><script src="../../_static/documentation_options.js?v=b4d262a5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

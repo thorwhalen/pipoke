@@ -39,7 +39,7 @@ Filter words, keeping only those that are not already pypi package names.
 * **Returns:**
   The subset of input words that are not pypi package names
 
-### pipoke.refresh_saved_pkg_name_stub(verbose=True, , save_to=None, write_text_file=True)
+### pipoke.refresh_saved_pkg_name_stub(verbose=True, `*`, save_to=None, write_text_file=True)
 
 Update the `{pkg_name: pkg_stub}` stored data with a fresh call to
 `get_updated_pkg_name_stub`.

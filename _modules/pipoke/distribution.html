@@ -246,22 +246,23 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for pipoke.distribution</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""Tools to run on PyPi distribution of packages."""</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">string</span><span class="w"> </span><span class="kn">import</span> <span class="n">Formatter</span>
 
 <span class="n">dflt_formatter</span> <span class="o">=</span> <span class="n">Formatter</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">increment_version</span><span class="p">(</span><span class="n">version_str</span><span class="p">):</span>
-    <span class="n">version_nums</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">version_str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)))</span>
+    <span class="n">version_nums</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">version_str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)))</span>
     <span class="n">version_nums</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
-    <span class="k">return</span> <span class="s1">'.'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">version_nums</span><span class="p">))</span>
+    <span class="k">return</span> <span class="s2">"."</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">version_nums</span><span class="p">))</span>
 
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">packaging.version</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse</span>
 
-<span class="n">URL_PATTERN</span> <span class="o">=</span> <span class="s1">'https://pypi.python.org/pypi/</span><span class="si">{package}</span><span class="s1">/json'</span>
+<span class="n">URL_PATTERN</span> <span class="o">=</span> <span class="s2">"https://pypi.python.org/pypi/</span><span class="si">{package}</span><span class="s2">/json"</span>
 
 
 <span class="c1"># TODO: Use yb or merge functionality there if missing for json_package_info and</span>
@@ -313,9 +314,9 @@
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">package_info</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="n">package_name</span> <span class="o">=</span> <span class="n">package_info</span>
         <span class="n">package_info</span> <span class="o">=</span> <span class="n">json_package_info</span><span class="p">(</span><span class="n">package_name</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">_is_package_info_dict</span><span class="p">(</span>
-        <span class="n">package_info</span>
-    <span class="p">),</span> <span class="sa">f</span><span class="s1">'Not a valid package_info_ dict: </span><span class="si">{</span><span class="n">package_info</span><span class="si">}</span><span class="s1">'</span>
+    <span class="k">assert</span> <span class="n">_is_package_info_dict</span><span class="p">(</span><span class="n">package_info</span><span class="p">),</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Not a valid package_info_ dict: </span><span class="si">{</span><span class="n">package_info</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
     <span class="k">return</span> <span class="n">package_info</span></div>
 
 
@@ -327,7 +328,7 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">release_dates</span><span class="p">(</span><span class="n">package</span><span class="p">):</span>
     <span class="n">d</span> <span class="o">=</span> <span class="n">ensure_json_package_info</span><span class="p">(</span><span class="n">package</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">dd</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s1">'upload_time'</span><span class="p">]</span> <span class="k">for</span> <span class="n">dd</span> <span class="ow">in</span> <span class="n">d</span><span class="p">[</span><span class="s1">'releases'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">dd</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">"upload_time"</span><span class="p">]</span> <span class="k">for</span> <span class="n">dd</span> <span class="ow">in</span> <span class="n">d</span><span class="p">[</span><span class="s2">"releases"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">last_release_date</span><span class="p">(</span><span class="n">package</span><span class="p">):</span>
@@ -344,10 +345,10 @@
 
 <span class="sd">    """</span>
     <span class="n">req</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url_pattern</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">package</span><span class="o">=</span><span class="n">package</span><span class="p">))</span>
-    <span class="n">version</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="s1">'0'</span><span class="p">)</span>
+    <span class="n">version</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="s2">"0"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">req</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="n">requests</span><span class="o">.</span><span class="n">codes</span><span class="o">.</span><span class="n">ok</span><span class="p">:</span>
         <span class="n">j</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">req</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
-        <span class="n">releases</span> <span class="o">=</span> <span class="n">j</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'releases'</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="n">releases</span> <span class="o">=</span> <span class="n">j</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"releases"</span><span class="p">,</span> <span class="p">[])</span>
         <span class="k">for</span> <span class="n">release</span> <span class="ow">in</span> <span class="n">releases</span><span class="p">:</span>
             <span class="n">ver</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">release</span><span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">ver</span><span class="o">.</span><span class="n">is_prerelease</span><span class="p">:</span>
@@ -360,9 +361,9 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">setuptools</span><span class="w"> </span><span class="kn">import</span> <span class="n">setup</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s1">'Setup params -------------------------------------------------------'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Setup params -------------------------------------------------------"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">setup_kwargs</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">'--------------------------------------------------------------------'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"--------------------------------------------------------------------"</span><span class="p">)</span>
     <span class="n">setup</span><span class="p">(</span><span class="o">**</span><span class="n">setup_kwargs</span><span class="p">)</span>
 
 
@@ -389,13 +390,12 @@
 <span class="sd">    ''</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s1">''</span>
+        <span class="k">return</span> <span class="s2">""</span>
     <span class="k">return</span> <span class="p">(</span>
-        <span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'/'</span><span class="p">)</span> <span class="o">*</span> <span class="s1">'/'</span>  <span class="c1"># prepend slash if first arg starts with it</span>
-        <span class="o">+</span> <span class="s1">'/'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">x</span><span class="p">[(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'/'</span><span class="p">)</span> <span class="p">:</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'/'</span><span class="p">))]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">args</span><span class="p">)</span>
-        <span class="o">+</span> <span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'/'</span><span class="p">)</span> <span class="o">*</span> <span class="s1">'/'</span>
+        <span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"/"</span><span class="p">)</span> <span class="o">*</span> <span class="s2">"/"</span>  <span class="c1"># prepend slash if first arg starts with it</span>
+        <span class="o">+</span> <span class="s2">"/"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">x</span><span class="p">[(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"/"</span><span class="p">)</span> <span class="p">:</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"/"</span><span class="p">))]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">args</span><span class="p">)</span>
+        <span class="o">+</span> <span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"/"</span><span class="p">)</span> <span class="o">*</span> <span class="s2">"/"</span>
     <span class="p">)</span>  <span class="c1"># append slash if last arg ends with it</span></div>
-
 
 
 
@@ -412,7 +412,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s1">'{'</span> <span class="o">+</span> <span class="n">key</span> <span class="o">+</span> <span class="s1">'}'</span>
+            <span class="k">return</span> <span class="s2">"{"</span> <span class="o">+</span> <span class="n">key</span> <span class="o">+</span> <span class="s2">"}"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">format_fields_set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">{</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]}</span></div>
@@ -513,9 +513,9 @@
             <span class="k">break</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s1">'There are still some unformatted fields, '</span>
-            <span class="sa">f</span><span class="s1">'but I reached my max </span><span class="si">{</span><span class="n">max_formatting_loops</span><span class="si">}</span><span class="s1"> allowed loops. '</span>
-            <span class="o">+</span> <span class="sa">f</span><span class="s1">'Those fields are: </span><span class="si">{</span><span class="nb">set</span><span class="p">(</span><span class="n">_fields_to_format</span><span class="p">(</span><span class="n">d</span><span class="p">))</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nb">set</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span><span class="si">}</span><span class="s1">'</span>
+            <span class="sa">f</span><span class="s2">"There are still some unformatted fields, "</span>
+            <span class="sa">f</span><span class="s2">"but I reached my max </span><span class="si">{</span><span class="n">max_formatting_loops</span><span class="si">}</span><span class="s2"> allowed loops. "</span>
+            <span class="o">+</span> <span class="sa">f</span><span class="s2">"Those fields are: </span><span class="si">{</span><span class="nb">set</span><span class="p">(</span><span class="n">_fields_to_format</span><span class="p">(</span><span class="n">d</span><span class="p">))</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nb">set</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">d</span></div>
@@ -548,7 +548,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=5cf12315"></script>
+</div><script src="../../_static/documentation_options.js?v=b4d262a5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

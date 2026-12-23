@@ -263,7 +263,7 @@
 <span class="sd">    &gt;&gt;&gt; is_from_module(is_from_module, collections)</span>
 <span class="sd">    False</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">'__module__'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">module</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">"__module__"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">module</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span></div>
 
 
 
@@ -293,7 +293,7 @@
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="n">obj_filt</span> <span class="o">=</span> <span class="n">obj_filt</span> <span class="ow">or</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="ow">not</span> <span class="n">a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'_'</span><span class="p">),</span> <span class="nb">dir</span><span class="p">(</span><span class="n">module</span><span class="p">)):</span>
+    <span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="ow">not</span> <span class="n">a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">),</span> <span class="nb">dir</span><span class="p">(</span><span class="n">module</span><span class="p">)):</span>
         <span class="n">obj</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">attr</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">is_from_module</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">module</span><span class="p">)</span> <span class="ow">and</span> <span class="n">obj_filt</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
             <span class="k">yield</span> <span class="n">attr</span></div>
@@ -305,20 +305,20 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">words_containing_py_free_for_pkg</span><span class="p">():</span>
-    <span class="k">return</span> <span class="n">is_not_a_pkg_name</span><span class="p">(</span><span class="s1">'^.+py.+$'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">is_not_a_pkg_name</span><span class="p">(</span><span class="s2">"^.+py.+$"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">words_starting_with_py_free_for_pkg</span><span class="p">():</span>
-    <span class="k">return</span> <span class="n">is_not_a_pkg_name</span><span class="p">(</span><span class="s1">'py.*$'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">is_not_a_pkg_name</span><span class="p">(</span><span class="s2">"py.*$"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">words_ending_with_py_free_for_pkg</span><span class="p">():</span>
-    <span class="k">return</span> <span class="n">is_not_a_pkg_name</span><span class="p">(</span><span class="s1">'.*py$'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">is_not_a_pkg_name</span><span class="p">(</span><span class="s2">".*py$"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">word_vs_pkgs_regex_stats</span><span class="p">(</span><span class="n">regex</span><span class="p">):</span>
     <span class="n">words</span><span class="p">,</span> <span class="n">pkgs</span><span class="p">,</span> <span class="n">pkgs_words</span> <span class="o">=</span> <span class="n">words_and_pkg_names_satisfying_regex</span><span class="p">(</span><span class="n">regex</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s1">'words'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_words</span><span class="p">,</span> <span class="s1">'pkgs'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">pkgs</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_pkgs</span><span class="p">}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"words"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_words</span><span class="p">,</span> <span class="s2">"pkgs"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">pkgs</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_pkgs</span><span class="p">}</span>
 
 
 <div class="viewcode-block" id="multiple_word_vs_pkgs_regex_stats">
@@ -334,7 +334,10 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">patterns</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
         <span class="n">patterns</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">patterns</span><span class="p">}</span>
 
-    <span class="k">return</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">pattern</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">word_vs_pkgs_regex_stats</span><span class="p">(</span><span class="n">pattern</span><span class="p">))</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">patterns</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span></div>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="nb">dict</span><span class="p">(</span><span class="n">pattern</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">word_vs_pkgs_regex_stats</span><span class="p">(</span><span class="n">pattern</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">patterns</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">]</span></div>
 
 
 
@@ -369,9 +372,9 @@
     <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">pkg_names</span><span class="p">:</span>
         <span class="n">pkg_subseqs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">window</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
 
-    <span class="n">t</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">word_subseqs</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="n">n_of_top_counts</span><span class="p">)]</span>
-    <span class="n">tt</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">pkg_subseqs</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="n">n_of_top_counts</span><span class="p">)]</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s1">'words'</span><span class="p">:</span> <span class="n">t</span><span class="p">,</span> <span class="s1">'pkgs'</span><span class="p">:</span> <span class="n">tt</span><span class="p">}</span></div>
+    <span class="n">t</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">word_subseqs</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="n">n_of_top_counts</span><span class="p">)]</span>
+    <span class="n">tt</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">pkg_subseqs</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="n">n_of_top_counts</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"words"</span><span class="p">:</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"pkgs"</span><span class="p">:</span> <span class="n">tt</span><span class="p">}</span></div>
 
 
 
@@ -413,7 +416,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=5cf12315"></script>
+</div><script src="../../_static/documentation_options.js?v=b4d262a5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

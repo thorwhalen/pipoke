@@ -317,8 +317,8 @@ diagnose_pkgs.py (or the shell script diagnose-pkgs).</p>
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">main</span></code>()</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">manage_installation</span></code>(pkg_name[, ...])</p></td>
-<td><p></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pipoke.pkg_diagnosis.manage_installation" title="pipoke.pkg_diagnosis.manage_installation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manage_installation</span></code></a>(pkg_name[, ...])</p></td>
+<td><p>Make <code class="docutils literal notranslate"><span class="pre">pkg_name</span></code> available for the block, and remove it after if this added it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#pipoke.pkg_diagnosis.pyenv_exists" title="pipoke.pkg_diagnosis.pyenv_exists"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pyenv_exists</span></code></a>()</p></td>
 <td><p>Check if pyenv is installed.</p></td>
@@ -503,6 +503,17 @@ network-free, mocked equivalent.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="pipoke.pkg_diagnosis.manage_installation">
+<span class="sig-prename descclassname"><span class="pre">pipoke.pkg_diagnosis.</span></span><span class="sig-name descname"><span class="pre">manage_installation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pkg_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">install_pkg_if_not_installed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pipoke/pkg_diagnosis.html#manage_installation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pipoke.pkg_diagnosis.manage_installation" title="Link to this definition">¶</a></dt>
+<dd><p>Make <code class="docutils literal notranslate"><span class="pre">pkg_name</span></code> available for the block, and remove it after if this added it.</p>
+<p>The check, the install and the uninstall all use the running Python’s
+environment (<code class="docutils literal notranslate"><span class="pre">sys.executable</span> <span class="pre">-m</span> <span class="pre">pip</span></code>). Only a package this call installed is
+uninstalled; a failed install is reported with a warning and uninstalls nothing.
+Dependencies the install brought in stay installed. Yields whether the package was
+already installed.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="pipoke.pkg_diagnosis.pyenv_exists">
 <span class="sig-prename descclassname"><span class="pre">pipoke.pkg_diagnosis.</span></span><span class="sig-name descname"><span class="pre">pyenv_exists</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pipoke/pkg_diagnosis.html#pyenv_exists"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pipoke.pkg_diagnosis.pyenv_exists" title="Link to this definition">¶</a></dt>
 <dd><p>Check if pyenv is installed.</p>
@@ -620,6 +631,7 @@ returning the name of the manager if found.</p>
 <li><a class="reference internal" href="#pipoke.pkg_diagnosis.install_package"><code class="docutils literal notranslate"><span class="pre">install_package()</span></code></a></li>
 <li><a class="reference internal" href="#pipoke.pkg_diagnosis.is_package_installed"><code class="docutils literal notranslate"><span class="pre">is_package_installed()</span></code></a></li>
 <li><a class="reference internal" href="#pipoke.pkg_diagnosis.json_package_info"><code class="docutils literal notranslate"><span class="pre">json_package_info()</span></code></a></li>
+<li><a class="reference internal" href="#pipoke.pkg_diagnosis.manage_installation"><code class="docutils literal notranslate"><span class="pre">manage_installation()</span></code></a></li>
 <li><a class="reference internal" href="#pipoke.pkg_diagnosis.pyenv_exists"><code class="docutils literal notranslate"><span class="pre">pyenv_exists()</span></code></a></li>
 <li><a class="reference internal" href="#pipoke.pkg_diagnosis.run_folder_diagnosis"><code class="docutils literal notranslate"><span class="pre">run_folder_diagnosis()</span></code></a></li>
 <li><a class="reference internal" href="#pipoke.pkg_diagnosis.run_pkg_diagnosis"><code class="docutils literal notranslate"><span class="pre">run_pkg_diagnosis()</span></code></a></li>
@@ -637,7 +649,7 @@ returning the name of the manager if found.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=5cf12315"></script>
+</div><script src="../_static/documentation_options.js?v=b4d262a5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

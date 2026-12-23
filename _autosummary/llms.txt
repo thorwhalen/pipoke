@@ -2,10 +2,9 @@
 
 > Utils to acquire stuff from pypi and interrogate it
 
-
 ## Pages in this subsection
 
-- [pipoke](pipoke.html.md): | &#96;words_and_pkg_names_satisfying_condition&#96;(cond)                                             |    ...
+- [pipoke](pipoke.html.md): | words_and_pkg_names_satisfying_condition(cond) | |
 - [pipoke.distribution](pipoke.distribution.html.md): Tools to run on PyPi distribution of packages.
 - [pipoke.misc](pipoke.misc.html.md): Miscellaneous helpers for relating python objects to modules and package names.
 - [pipoke.pkg_diagnosis](pipoke.pkg_diagnosis.html.md): Pip installed package diagnosis

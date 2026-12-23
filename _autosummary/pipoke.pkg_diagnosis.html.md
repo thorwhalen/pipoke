@@ -29,7 +29,7 @@ diagnose_pkgs.py (or the shell script diagnose-pkgs).
 | [`is_package_installed`](#pipoke.pkg_diagnosis.is_package_installed)(pkg_name)                    | Check if a package is installed in the virtual environment.                                                      |
 | [`json_package_info`](#pipoke.pkg_diagnosis.json_package_info)(package[, url_pattern])         | Return version of package on pypi.python.org using json.                                                         |
 | `main`()                                                                                           |                                                                                                                  |
-| `manage_installation`(pkg_name[, ...])                                                             |                                                                                                                  |
+| [`manage_installation`](#pipoke.pkg_diagnosis.manage_installation)(pkg_name[, ...])              | Make `pkg_name` available for the block, and remove it after if this added it.                                   |
 | [`pyenv_exists`](#pipoke.pkg_diagnosis.pyenv_exists)()                                    | Check if pyenv is installed.                                                                                     |
 | [`run_folder_diagnosis`](#pipoke.pkg_diagnosis.run_folder_diagnosis)(pkg_name[, ...])             | Run a diagnosis function on the folder containing the package's code folder.                                     |
 | [`run_pkg_diagnosis`](#pipoke.pkg_diagnosis.run_pkg_diagnosis)(pkg_name[, pkg_diagnosis])      | Run a diagnosis function on the imported package.                                                                |
@@ -126,7 +126,7 @@ package bearing the name pkg_name):
 
 Get the path of a virtual environment managed by pyenv given its name.
 
-### pipoke.pkg_diagnosis.install_package(pkg_name, virtual_env=None, , verbose=True)
+### pipoke.pkg_diagnosis.install_package(pkg_name, virtual_env=None, `*`, verbose=True)
 
 Install a package in the virtual environment if not already installed.
 
@@ -154,6 +154,16 @@ True
 >>> {'name', 'author', 'version'}.issubset(d['info'])
 True
 ```
+
+### pipoke.pkg_diagnosis.manage_installation(pkg_name, install_pkg_if_not_installed=True, `*`, verbose=True)
+
+Make `pkg_name` available for the block, and remove it after if this added it.
+
+The check, the install and the uninstall all use the running Python’s
+environment (`sys.executable -m pip`). Only a package this call installed is
+uninstalled; a failed install is reported with a warning and uninstalls nothing.
+Dependencies the install brought in stay installed. Yields whether the package was
+already installed.
 
 ### pipoke.pkg_diagnosis.pyenv_exists()
 
