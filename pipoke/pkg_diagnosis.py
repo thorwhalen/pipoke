@@ -12,6 +12,7 @@ diagnose_pkgs.py (or the shell script diagnose-pkgs).
 import os
 import sys
 import subprocess
+import warnings
 import importlib.metadata as pkg_metadata
 import json
 from typing import (
@@ -492,25 +493,40 @@ import subprocess
 from contextlib import contextmanager
 
 
+def _pip(*args, verbose=True):
+    """Run the pip of the running Python (the environment ``is_package_installed`` reads)."""
+    return subprocess.run(
+        [sys.executable, "-m", "pip", *args], capture_output=not verbose, check=True
+    )
+
+
 @contextmanager
 def manage_installation(pkg_name, install_pkg_if_not_installed=True, *, verbose=True):
+    """Make ``pkg_name`` available for the block, and remove it after if this added it.
+
+    The check, the install and the uninstall all use the running Python's
+    environment (``sys.executable -m pip``). Only a package this call installed is
+    uninstalled; a failed install is reported with a warning and uninstalls nothing.
+    Yields whether the package was already installed.
+    """
+    pkg_was_in_environment = False
+    installed_here = False
     try:
-        pkg_was_in_environment = False
         if install_pkg_if_not_installed:
             pkg_was_in_environment = is_package_installed(pkg_name)
-
-            # Install the package if not in the environment
             if not pkg_was_in_environment:
-                install_package(pkg_name, verbose=verbose)
-
+                try:
+                    _pip("install", pkg_name, verbose=verbose)
+                    installed_here = True
+                except subprocess.CalledProcessError as e:
+                    warnings.warn(f"pip could not install {pkg_name!r}: {e}")
         yield pkg_was_in_environment
-
     finally:
-        # Uninstall the package if it was installed in this process
-        if install_pkg_if_not_installed and not pkg_was_in_environment:
-            subprocess.run(
-                ["pip", "uninstall", "-y", pkg_name], capture_output=not verbose
-            )
+        if installed_here:
+            try:
+                _pip("uninstall", "-y", _distribution_name(pkg_name), verbose=verbose)
+            except subprocess.CalledProcessError as e:
+                warnings.warn(f"pip could not uninstall {pkg_name!r}: {e}")
 
 
 def diagnose_pkg(
