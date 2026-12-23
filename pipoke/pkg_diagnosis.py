@@ -12,6 +12,7 @@ diagnose_pkgs.py (or the shell script diagnose-pkgs).
 import os
 import sys
 import subprocess
+import warnings
 import importlib.metadata as pkg_metadata
 import json
 from typing import (
@@ -492,25 +493,72 @@ import subprocess
 from contextlib import contextmanager
 
 
+def _interpreter_flags():
+    """The running Python's flags that shape which packages it sees.
+
+    ``-I`` implies the others; ``-S`` is not passed on, since pip lives in
+    site-packages.
+    """
+    flags = sys.flags
+    if flags.isolated:
+        return ["-I"]
+    return (
+        ["-E"] * bool(flags.ignore_environment)
+        + ["-s"] * bool(flags.no_user_site)
+        + ["-P"] * bool(getattr(flags, "safe_path", False))  # Python 3.11+
+    )
+
+
+def _pip(*args, verbose=True):
+    """Run the running Python's pip, with the same isolation flags."""
+    return subprocess.run(
+        [sys.executable, *_interpreter_flags(), "-m", "pip", *args],
+        capture_output=not verbose,
+        check=True,
+    )
+
+
+def _pip_failure(e: subprocess.CalledProcessError) -> str:
+    """The error, with the end of pip's error output when it was captured."""
+    stderr = (
+        e.stderr.decode(errors="replace") if isinstance(e.stderr, bytes) else e.stderr
+    )
+    stderr = (stderr or "").strip()
+    return f"{e}\n{stderr[-1000:]}" if stderr else str(e)
+
+
 @contextmanager
 def manage_installation(pkg_name, install_pkg_if_not_installed=True, *, verbose=True):
+    """Make ``pkg_name`` available for the block, and remove it after if this added it.
+
+    The check, the install and the uninstall all use the running Python's
+    environment (``sys.executable -m pip``). Only a package this call installed is
+    uninstalled; a failed install is reported with a warning and uninstalls nothing.
+    Dependencies the install brought in stay installed. Yields whether the package was
+    already installed.
+    """
+    pkg_was_in_environment = False
+    installed_here = False
     try:
-        pkg_was_in_environment = False
         if install_pkg_if_not_installed:
             pkg_was_in_environment = is_package_installed(pkg_name)
-
-            # Install the package if not in the environment
             if not pkg_was_in_environment:
-                install_package(pkg_name, verbose=verbose)
-
+                try:
+                    _pip("install", pkg_name, verbose=verbose)
+                    installed_here = True
+                except subprocess.CalledProcessError as e:
+                    warnings.warn(
+                        f"pip could not install {pkg_name!r}: {_pip_failure(e)}"
+                    )
         yield pkg_was_in_environment
-
     finally:
-        # Uninstall the package if it was installed in this process
-        if install_pkg_if_not_installed and not pkg_was_in_environment:
-            subprocess.run(
-                ["pip", "uninstall", "-y", pkg_name], capture_output=not verbose
-            )
+        if installed_here:
+            try:
+                _pip("uninstall", "-y", _distribution_name(pkg_name), verbose=verbose)
+            except subprocess.CalledProcessError as e:
+                warnings.warn(
+                    f"pip could not uninstall {pkg_name!r}: {_pip_failure(e)}"
+                )
 
 
 def diagnose_pkg(
