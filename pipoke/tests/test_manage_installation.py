@@ -89,12 +89,39 @@ def test_a_failed_uninstall_warns_and_keeps_the_block_error(pip_calls):
                 raise RuntimeError("diagnosis failed")
 
 
-def test_pip_runs_with_the_flags_that_shape_the_environment(monkeypatch):
-    flags = SimpleNamespace(isolated=0, ignore_environment=1, no_user_site=1)
+def test_pip_runs_with_the_flags_that_shape_the_environment(pip_calls, monkeypatch):
+    flags = SimpleNamespace(
+        isolated=0, ignore_environment=1, no_user_site=1, safe_path=True
+    )
     monkeypatch.setattr(pkg_diagnosis.sys, "flags", flags)
-    assert pkg_diagnosis._interpreter_flags() == ["-E", "-s"]
+    with manage_installation("somepkg", verbose=False):
+        pass
+    assert pip_calls[0][:6] == [sys.executable, "-E", "-s", "-P", "-m", "pip"]
     monkeypatch.setattr(pkg_diagnosis.sys, "flags", SimpleNamespace(isolated=1))
     assert pkg_diagnosis._interpreter_flags() == ["-I"]
+
+
+@pytest.mark.parametrize(
+    "stderr, expected",
+    [(b"bytes out", "bytes out"), ("str out", "str out"), (None, "")],
+)
+def test_pip_failure_reports_whatever_stderr_was_captured(stderr, expected):
+    error = subprocess.CalledProcessError(1, ["pip"], stderr=stderr)
+    text = pkg_diagnosis._pip_failure(error)
+    assert text.startswith(str(error)) and text.endswith(expected)
+
+
+def test_verbose_lets_pip_print(monkeypatch):
+    seen = []
+    monkeypatch.setattr(
+        pkg_diagnosis.subprocess,
+        "run",
+        lambda argv, **kwargs: seen.append(kwargs) or SimpleNamespace(returncode=0),
+    )
+    monkeypatch.setattr(pkg_diagnosis, "is_package_installed", lambda name: False)
+    with manage_installation("somepkg", verbose=True):
+        pass
+    assert [k["capture_output"] for k in seen] == [False, False]
 
 
 def test_a_failed_install_warning_carries_pip_output(pip_calls, monkeypatch):

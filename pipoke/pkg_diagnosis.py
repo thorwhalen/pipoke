@@ -494,15 +494,23 @@ from contextlib import contextmanager
 
 
 def _interpreter_flags():
-    """The flags that shape which packages the running Python sees (``-I``, ``-E``, ``-s``)."""
+    """The running Python's flags that shape which packages it sees.
+
+    ``-I`` implies the others; ``-S`` is not passed on, since pip lives in
+    site-packages.
+    """
     flags = sys.flags
     if flags.isolated:
         return ["-I"]
-    return ["-E"] * bool(flags.ignore_environment) + ["-s"] * bool(flags.no_user_site)
+    return (
+        ["-E"] * bool(flags.ignore_environment)
+        + ["-s"] * bool(flags.no_user_site)
+        + ["-P"] * bool(getattr(flags, "safe_path", False))  # Python 3.11+
+    )
 
 
 def _pip(*args, verbose=True):
-    """Run the pip of the running Python, seeing the packages ``is_package_installed`` sees."""
+    """Run the running Python's pip, with the same isolation flags."""
     return subprocess.run(
         [sys.executable, *_interpreter_flags(), "-m", "pip", *args],
         capture_output=not verbose,
@@ -511,10 +519,12 @@ def _pip(*args, verbose=True):
 
 
 def _pip_failure(e: subprocess.CalledProcessError) -> str:
+    """The error, with the end of pip's error output when it was captured."""
     stderr = (
         e.stderr.decode(errors="replace") if isinstance(e.stderr, bytes) else e.stderr
     )
-    return f"{e}\n{stderr.strip()[-1000:]}" if stderr else str(e)
+    stderr = (stderr or "").strip()
+    return f"{e}\n{stderr[-1000:]}" if stderr else str(e)
 
 
 @contextmanager
