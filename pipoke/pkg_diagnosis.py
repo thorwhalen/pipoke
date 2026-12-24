@@ -26,7 +26,7 @@ from typing import (
 )
 from collections.abc import Iterable, Callable, Mapping
 
-from packaging.requirements import Requirement
+from packaging.requirements import InvalidRequirement, Requirement
 
 
 def current_virtual_environment_path():
@@ -389,20 +389,27 @@ def _resolve_diagnoses(diagnoses: Diagnoses) -> DiagnosisDict:
 def _requirements(lines: Iterable[str]) -> list[str]:
     """The packages named in the lines of a requirements file.
 
-    Blank lines and comments are skipped, and so are the lines that are options of pip,
-    with a message.
+    Blank lines and comments are skipped, and what a line says to pip after the package
+    (``--hash``) is left out. A line that does not name a package (an option of pip, a
+    path, a url) is skipped with a message.
 
     >>> _requirements(["# tools", "", "pytest>=7  # tests", "-r other.txt"])
     INFO: Skipped, not a package: -r other.txt
     ['pytest>=7']
     """
+    text = re.sub(r"\\\r?\n", " ", "\n".join(line.rstrip("\r\n") for line in lines))
     pkgs = []
-    for line in lines:
+    for line in text.splitlines():
         line = re.sub(r"(^|\s)#.*", "", line).strip()  # as pip does: "a#b" has no comment
-        if line.startswith("-"):
+        if not line:
+            continue
+        pkg = re.split(r"\s--", line)[0].strip()
+        try:
+            Requirement(pkg)
+        except InvalidRequirement:
             print(f"INFO: Skipped, not a package: {line}")
-        elif line:
-            pkgs.append(line)
+        else:
+            pkgs.append(pkg)
     return pkgs
 
 
@@ -412,7 +419,7 @@ def _resolve_packages(pkgs: str | Iterable[str]) -> list[str]:
     if not isinstance(pkgs, str):
         return list(pkgs)
     if os.path.isfile(pkgs):
-        with open(pkgs, encoding="utf-8") as f:
+        with open(pkgs, encoding="utf-8-sig") as f:
             return _requirements(f)
     return pkgs.split()
 
@@ -819,8 +826,10 @@ def main():
 
     args = parser.parse_args()
 
-    # each argument may be a requirements file
-    packages = [pkg for arg in args.packages for pkg in _resolve_packages(arg)]
+    # an argument is a package, whole ("pytest >= 7"), or a requirements file
+    packages = []
+    for arg in args.packages:
+        packages += _resolve_packages(arg if os.path.isfile(arg) else [arg])
 
     # run diagnose_pkgs
     d = diagnose_pkgs(
