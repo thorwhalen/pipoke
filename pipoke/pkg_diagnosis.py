@@ -402,7 +402,9 @@ def _requirements(lines: Iterable[str]) -> list[str]:
     text = re.sub(r"\\(\n|\Z)", "", text)
     pkgs = []
     for line in text.splitlines():
-        line = re.sub(r"(^|\s)#.*", "", line).strip()  # as pip does: "a#b" has no comment
+        line = re.sub(
+            r"(^|\s)#.*", "", line
+        ).strip()  # as pip does: "a#b" has no comment
         if not line:
             continue
         pkg = re.split(r"\s--", line)[0].strip()
