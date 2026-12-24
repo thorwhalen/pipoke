@@ -11,6 +11,7 @@ diagnose_pkgs.py (or the shell script diagnose-pkgs).
 
 import argparse
 import os
+import re
 import sys
 import subprocess
 import warnings
@@ -25,7 +26,7 @@ from typing import (
 )
 from collections.abc import Iterable, Callable, Mapping
 
-from packaging.requirements import Requirement
+from packaging.requirements import InvalidRequirement, Requirement
 
 
 def current_virtual_environment_path():
@@ -385,17 +386,44 @@ def _resolve_diagnoses(diagnoses: Diagnoses) -> DiagnosisDict:
     return diagnoses
 
 
-def _resolve_packages(pkgs: str | Iterable[str]):
+def _requirements(lines: Iterable[str]) -> list[str]:
+    """The packages named in the lines of a requirements file.
+
+    Blank lines and comments are skipped, and what a line says to pip after the package
+    (``--hash``) is left out. A line that does not name a package (an option of pip, a
+    path, a url) is skipped with a message.
+
+    >>> _requirements(["# tools", "", "pytest>=7  # tests", "-r other.txt"])
+    INFO: Skipped, not a package: -r other.txt
+    ['pytest>=7']
+    """
+    text = "\n".join(line.rstrip("\r\n") for line in lines)
+    text = re.sub(r"(?m)^\s*#.*$", "", text)  # first: a comment does not go on
+    text = re.sub(r"\\(\n|\Z)", "", text)
+    pkgs = []
+    for line in text.splitlines():
+        line = re.sub(r"(^|\s)#.*", "", line).strip()  # as pip does: "a#b" has no comment
+        if not line:
+            continue
+        pkg = re.split(r"\s--", line)[0].strip()
+        try:
+            Requirement(pkg)
+        except InvalidRequirement:
+            print(f"INFO: Skipped, not a package: {line}")
+        else:
+            pkgs.append(pkg)
+    return pkgs
+
+
+def _resolve_packages(pkgs: str | Iterable[str]) -> list[str]:
     """Resolve a string of packages or a filepath to a requirements file
     to a list of packages"""
-    cleanup = lambda pkgs: list(filter(x.strip() for x in pkgs))
-    if isinstance(pkgs, str):
-        if os.path.isfile(pkgs):
-            with open(pkgs) as f:
-                pkgs = cleanup(f.readlines())
-        else:
-            pkgs = cleanup(pkgs.split())
-    return pkgs
+    if not isinstance(pkgs, str):
+        return list(pkgs)
+    if os.path.isfile(pkgs):
+        with open(pkgs, encoding="utf-8-sig") as f:
+            return _requirements(f)
+    return pkgs.split()
 
 
 @runtime_checkable
@@ -443,8 +471,6 @@ def diagnose_pkgs(
     pkgs = _resolve_packages(pkgs)
     diagnoses = _resolve_diagnoses(diagnoses)
     store_factory = _resolve_store_factory(store_factory)
-    if isinstance(pkgs, str):
-        pkgs = pkgs.split()
     d = store_factory()
     for pkg in pkgs:
         d[pkg] = diagnose_pkg(
@@ -802,9 +828,14 @@ def main():
 
     args = parser.parse_args()
 
+    # an argument is a package, whole ("pytest >= 7"), or a requirements file
+    packages = []
+    for arg in args.packages:
+        packages += _resolve_packages(arg if os.path.isfile(arg) else [arg])
+
     # run diagnose_pkgs
     d = diagnose_pkgs(
-        args.packages,
+        packages,
         args.diagnoses,
         args.store_factory,
         install_pkg_if_not_installed=args.install_pkg_if_not_installed,
@@ -814,7 +845,7 @@ def main():
     # print the results
     print("------ RESULTS ------")
     # of these packages only: the store may be a folder that holds others
-    print(json.dumps({pkg: d[pkg] for pkg in args.packages}, indent=2))
+    print(json.dumps({pkg: d[pkg] for pkg in packages}, indent=2))
 
 
 # script to run diagnose_pkgs from the command line
