@@ -59,3 +59,45 @@ def test_a_value_that_is_neither_is_refused(run, capsys):
     with pytest.raises(SystemExit):
         run("pytest", "--verbose", "maybe")
     assert "not true or false: 'maybe'" in capsys.readouterr().err
+
+
+REQUIREMENTS = """\
+# for the tests
+pytest  # the runner
+
+-r other.txt
+-e ./here
+--index-url https://example.com/simple
+pip>=20 ; python_version > "3"
+"""
+
+
+@pytest.fixture
+def requirements(tmp_path):
+    path = tmp_path / "requirements.txt"
+    path.write_text(REQUIREMENTS)
+    return str(path)
+
+
+def test_the_packages_of_a_requirements_file_are_diagnosed(run, requirements):
+    printed = run(requirements, "packaging", "--diagnoses", "length")
+    last = 'pip>=20 ; python_version > "3"'
+    assert printed == {
+        "pytest": {"length": 6},
+        last: {"length": len(last)},
+        "packaging": {"length": 9},
+    }
+
+
+def test_the_options_in_a_requirements_file_are_skipped_aloud(requirements, capsys):
+    assert len(pkg_diagnosis._resolve_packages(requirements)) == 2
+    printed = capsys.readouterr().out
+    for option in ("-r other.txt", "-e ./here", "--index-url https://example.com/simple"):
+        assert f"not a package: {option}" in printed
+
+
+def test_a_text_or_a_file_of_packages_can_be_given_to_the_function(run, requirements):
+    diagnoses = dict(DIAGNOSES)
+    d = pkg_diagnosis.diagnose_pkgs("pytest  packaging", diagnoses)
+    assert list(d) == ["pytest", "packaging"]
+    assert len(pkg_diagnosis.diagnose_pkgs(requirements, diagnoses)) == 2
