@@ -95,6 +95,11 @@ def test_a_package_with_spaces_is_one_argument(run):
     assert run(name, "--diagnoses", "length") == {name: {"length": len(name)}}
 
 
+def test_lines_go_on_as_for_pip():
+    lines = ["# see C:\\tools\\", "pytest", "yp==1.\\", "0", "pip\\"]
+    assert pkg_diagnosis._requirements(lines) == ["pytest", "yp==1.0", "pip"]
+
+
 def test_a_file_may_start_with_a_byte_order_mark(tmp_path):
     path = tmp_path / "requirements.txt"
     path.write_text("pytest\n", encoding="utf-8-sig")

@@ -397,7 +397,9 @@ def _requirements(lines: Iterable[str]) -> list[str]:
     INFO: Skipped, not a package: -r other.txt
     ['pytest>=7']
     """
-    text = re.sub(r"\\\r?\n", " ", "\n".join(line.rstrip("\r\n") for line in lines))
+    text = "\n".join(line.rstrip("\r\n") for line in lines)
+    text = re.sub(r"(?m)^\s*#.*$", "", text)  # first: a comment does not go on
+    text = re.sub(r"\\(\n|\Z)", "", text)
     pkgs = []
     for line in text.splitlines():
         line = re.sub(r"(^|\s)#.*", "", line).strip()  # as pip does: "a#b" has no comment
