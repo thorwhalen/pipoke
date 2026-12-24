@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-23T15:52:27Z",
+  "built_at": "2026-12-24T08:43:32Z",
   "package": {
     "name": "pipoke",
-    "version": "0.0.25",
+    "version": "0.0.26",
     "display_name": "pipoke",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "420965faa98d2648ff65ad8670bc7f609c7e3a7c",
-    "short_commit": "420965f",
+    "commit": "25cb0e5bf5c41f2817d2a17e7c408f15ea777d52",
+    "short_commit": "25cb0e5",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/pipoke",
-    "commit_url": "https://github.com/thorwhalen/pipoke/commit/420965faa98d2648ff65ad8670bc7f609c7e3a7c",
+    "commit_url": "https://github.com/thorwhalen/pipoke/commit/25cb0e5bf5c41f2817d2a17e7c408f15ea777d52",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/pipoke",
-    "sha": "420965faa98d2648ff65ad8670bc7f609c7e3a7c",
+    "sha": "25cb0e5bf5c41f2817d2a17e7c408f15ea777d52",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "51373813037",
-    "run_url": "https://github.com/thorwhalen/pipoke/actions/runs/51373813037",
+    "run_id": "51547869593",
+    "run_url": "https://github.com/thorwhalen/pipoke/actions/runs/51547869593",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.28",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,11 +60,11 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.25",
+    "latest": "0.0.26",
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/pipoke && cd pipoke\ngit checkout 420965faa98d2648ff65ad8670bc7f609c7e3a7c\npip install \"epythet==0.2.28\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/pipoke && cd pipoke\ngit checkout 25cb0e5bf5c41f2817d2a17e7c408f15ea777d52\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,

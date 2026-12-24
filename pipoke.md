@@ -1,4 +1,4 @@
-> built 2026-12-23 15:52 UTC from 420965f (master) · pipoke 0.0.25. Details: build_info.json
+> built 2026-12-24 08:43 UTC from 25cb0e5 (master) · pipoke 0.0.26. Details: build_info.json
 
 # index.html.md
 
@@ -709,7 +709,7 @@ Small predicates on words, used to characterize package names.
 
 # About this build
 
-This documentation was built on **2026-12-23 15:52 UTC** from commit 420965f on branch master, for **pipoke 0.0.25** (from pyproject.toml).
+This documentation was built on **2026-12-24 08:43 UTC** from commit 25cb0e5 on branch master, for **pipoke 0.0.26** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -718,7 +718,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 420965faa98d2648ff65ad8670bc7f609c7e3a7c |
+| Commit              | 25cb0e5bf5c41f2817d2a17e7c408f15ea777d52 |
 | Branch              | master                                   |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -729,15 +729,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | thorwhalen/pipoke                                                             |
-| Run          | 51373813037                                                                   |
+| Run          | 51547869593                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | 420965faa98d2648ff65ad8670bc7f609c7e3a7c (in the history of the built commit) |
+| Event commit | 25cb0e5bf5c41f2817d2a17e7c408f15ea777d52 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.28  |
+| epythet  | 0.2.32  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -756,14 +756,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.0.25, the same as the documented version.
+Latest release: 0.0.26, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/pipoke && cd pipoke
-git checkout 420965faa98d2648ff65ad8670bc7f609c7e3a7c
-pip install "epythet==0.2.28"
+git checkout 25cb0e5bf5c41f2817d2a17e7c408f15ea777d52
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

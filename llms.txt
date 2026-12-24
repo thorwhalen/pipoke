@@ -13,7 +13,7 @@
 - [pipoke.pkg_vs_words](_autosummary/pipoke.pkg_vs_words.html.md): Compare package names with words (e.g. which package names are also dictionary words).
 - [pipoke.pypi_store](_autosummary/pipoke.pypi_store.html.md): A mapping view to pypi projects
 - [pipoke.word_conditions](_autosummary/pipoke.word_conditions.html.md): Small predicates on words, used to characterize package names.
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 15:52 UTC from commit 420965f on branch master, for pipok...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-24 08:43 UTC from commit 25cb0e5 on branch master, for pipok...
 
 ## Optional
 
